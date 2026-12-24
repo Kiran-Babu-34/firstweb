@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexNova Technologies | Software & Digital Engineering</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    /* Scrolling "We Are Hiring" Top Ticker */
+    .hiring-banner {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb, #0284c7);
+      color: var(--white);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 22s linear infinite;
+    }
+
+    .hiring-banner:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .hiring-banner a {
+      color: #fde047;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-nav {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Shared Section Layout */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 2.1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    /* Home / Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 5.5rem 1.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.85rem;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1.5px solid #94a3b8;
+      color: var(--white);
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      color: #93c5fd;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .hero-card li:last-child {
+      border-bottom: none;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1.03rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .highlight-box {
+      background: var(--bg-light);
+      padding: 1.15rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .highlight-box span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Services Section */
+    .services-section {
+      background: var(--bg-light);
+    }
+
+    .services-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 3rem;
+    }
+
+    .services-header p {
+      color: var(--text-muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.65rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Company Photo & Employee Stats Showcase */
+    .company-showcase {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .company-photo-wrapper {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .company-photo-wrapper img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.9rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      padding: 1.4rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Contact & Google Form Careers Section */
+    .contact-careers {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-box {
+      background: var(--primary);
+      color: var(--white);
+      padding: 2.25rem;
+      border-radius: 14px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item {
+      margin-bottom: 1.35rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item span, .contact-item a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .form-card {
+      background: var(--white);
+      padding: 2.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-card h3 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1.45rem;
+    }
+
+    .form-card > p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .google-form-link {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    #formMessage {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #059669;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #090d16;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .company-showcase, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scrolling "We Are Hiring" Announcement Bar -->
+  <div class="hiring-banner">
+    <div class="marquee-track">
+      WE ARE HIRING! Open roles for Frontend Developers, Backend Engineers, Cloud Architects & UI/UX Designers —
+      <a href="#careers">Apply Now via Our Application Form</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+      WE ARE HIRING! Join our growing team of 240+ software professionals —
+      <a href="#careers">Submit Your Application Today</a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">Apex<span>Nova</span> Tech</a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#company">Our Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#careers" class="btn-nav">We're Hiring</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Home Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="section-tag" style="color:#93c5fd;">Enterprise Software Engineering</span>
+        <h1>Building Reliable Software That Scales With Your Business</h1>
+        <p>ApexNova Technologies designs, builds, and maintains high-performance web applications, cloud platforms, and AI-driven business tools for startups and global enterprises.</p>
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">Explore Our Services</a>
+          <a href="#careers" class="btn-outline">Join Our Team</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Why Clients Choose ApexNova</h3>
+        <ul>
+          <li>&check; End-to-end full-stack product development</li>
+          <li>&check; Dedicated agile engineering squads</li>
+          <li>&check; ISO-aligned security &amp; 99.9% uptime SLA</li>
+          <li>&check; Transparent milestone delivery &amp; support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Section -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="section-tag">About Us</span>
+        <h2>Engineering Digital Excellence Since 2016</h2>
+        <p>Founded with a mission to simplify complex technology, ApexNova Technologies partners with organizations to turn ambitious ideas into dependable software products.</p>
+        <p>Our engineers, designers, and cloud specialists collaborate closely with every client from initial architecture through deployment and long-term scaling.</p>
+        <div class="highlights">
+          <div class="highlight-box">
+            <strong>Client-First Agile</strong>
+            <span>Bi-weekly releases with live demos</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Modern Tech Stack</strong>
+            <span>React, Node.js, Python, AWS &amp; Azure</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="highlight-box" style="margin-bottom:1rem;">
+          <strong>Our Mission</strong>
+          <span>Deliver clean, maintainable, and secure software solutions that create measurable business growth.</span>
+        </div>
+        <div class="highlight-box">
+          <strong>Our Work Culture</strong>
+          <span>We believe in continuous learning, mentorship, flexible hybrid collaboration, and building careers—not just projects.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Services Section -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-tag">What We Do</span>
+        <h2>Services We Provide</h2>
+        <p>Comprehensive software engineering services tailored to modernize operations and launch new digital products.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">01</div>
+          <h3>Custom Web Development</h3>
+          <p>Responsive web portals, SaaS platforms, and enterprise dashboards built with modern frontend and backend frameworks.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">02</div>
+          <h3>Mobile App Development</h3>
+          <p>Native and cross-platform iOS and Android applications engineered for speed, usability, and offline reliability.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">03</div>
+          <h3>Cloud &amp; DevOps Solutions</h3>
+          <p>Cloud migration, CI/CD automation, container orchestration, and 24/7 infrastructure monitoring on AWS and Azure.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">04</div>
+          <h3>AI &amp; Data Analytics</h3>
+          <p>Intelligent workflow automation, predictive analytics pipelines, and custom LLM integrations for business teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Company Photo, Services Summary & Employee Count -->
+  <section id="company">
+    <div class="container company-showcase">
+      <div class="company-photo-wrapper">
+        <img
+          src="https://unsplash.com"
+          alt="ApexNova Technologies Software Engineering Team Collaborating"
+        />
+        <div class="photo-caption">
+          ApexNova Technologies Development Center — Collaborating on Enterprise Cloud &amp; Web Solutions
+        </div>
+      </div>
+
+      <div>
+        <span class="section-tag">Our People &amp; Impact</span>
+        <h2>Powered by Skilled Engineers &amp; Problem Solvers</h2>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">
+          Across our delivery centers, our teams specialize in full-stack engineering, quality assurance, cloud security, and UI/UX product design—delivering mission-critical software across fintech, healthcare, and e-commerce.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">245+</div>
+            <div class="stat-label">Total Employees Working</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">180+</div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">Countries Served</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Client Retention Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact Details & Google Form Application Section -->
+  <section id="contact" class="contact-careers">
+    <div class="container contact-grid">
+      <!-- Contact Details -->
+      <div class="contact-box">
+        <h3>Contact Information</h3>
+        <p>Reach out to discuss a software project or connect with our recruitment team.</p>
+
+        <div class="contact-item">
+          <strong>Phone Number</strong>
+          <a href="tel:+914048529100">+91 40 4852 9100</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Email Address</strong>
+          <a href="mailto:careers@apexnovatech.com">info@apexnovatech.com / careers@apexnovatech.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Office Address</strong>
+          <span>Plot 42, Phase 2, HITEC City, Madhapur,<br />Hyderabad, Telangana 500081, India</span>
+        </div>
+
+        <div class="contact-item" style="margin-bottom:0;">
+          <strong>Working Hours</strong>
+          <span>Monday – Friday: 9:30 AM – 6:30 PM IST</span>
+        </div>
+      </div>
+
+      <!-- Interested Candidates Application Form / Google Form Embed -->
+      <div id="careers" class="form-card">
+        <span class="section-tag">We Are Hiring</span>
+        <h3>Candidate Application Form</h3>
+        <p>Interested in working with us? Fill out your details below or open our official Google Form to apply directly.</p>
+
+        <!--
+          TO USE YOUR OWN GOOGLE FORM:
+          1. Go to google.com, create your form, click "Send" -> "<>" (Embed HTML).
+          2. Replace the <form> below with your Google Form <iframe> snippet, OR paste your Google Form share link in the <a> tag below.
+        -->
+        <form id="applicationForm">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role Interested In *</label>
+            <select id="role" required>
+              <option value="">-- Select a Position --</option>
+              <option value="Frontend Developer">Frontend Developer (HTML/CSS/JS/React)</option>
+              <option value="Backend Developer">Backend Developer (Node.js/Python/Java)</option>
+              <option value="Full Stack Engineer">Full Stack Engineer</option>
+              <option value="UI/UX Designer">UI/UX Designer</option>
+              <option value="Software Intern">Software Engineering Intern</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="portfolio">Resume / Portfolio / LinkedIn Link</label>
+            <input type="url" id="portfolio" placeholder="https://linkedin.com" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Submit Application</button>
+            <a href="https://google.com" target="_blank" rel="noopener" class="google-form-link">
+              Open Official Google Form &rarr;
+            </a>
+          </div>
+          <p id="formMessage">Thank you! Your application has been recorded. Our HR team will contact you shortly.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 ApexNova Technologies Pvt. Ltd. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("applicationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("formMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
